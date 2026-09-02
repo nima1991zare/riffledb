@@ -1,0 +1,15 @@
+[package]
+name = "riffledb-bench"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+description = "RiffleDB Benchmarks"
+
+[dependencies]
+anyhow = { workspace = true }
+criterion = "0.5"
+tokio = { workspace = true }
+uuid = { workspace = true }
+riffle-sql = { path = "../crates/riffle-sql" }
+riffle-storage = { path = "../crates/riffle-storage" }
+riffle-cluster = { path = "../crates/riffle-cluster" }

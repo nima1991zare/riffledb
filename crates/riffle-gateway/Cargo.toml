@@ -1,0 +1,20 @@
+[package]
+name = "riffle-gateway"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+description = "PGWire Protocol Gateway"
+
+[dependencies]
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+bytes = { workspace = true }
+pgwire = { workspace = true }
+riffle-sql = { path = "../riffle-sql" }
+riffle-storage = { path = "../riffle-storage" }
+tracing = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }

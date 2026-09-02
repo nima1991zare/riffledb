@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  riffledb-1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: riffledb-1
+    ports:
+      - "5433:5433"
+    volumes:
+      - riffledb1-data:/data
+    environment:
+      - RIFFLEDB_NODE_ID=1
+      - RIFFLEDB_PEERS=1,2,3
+      - RIFFLEDB_LOG_LEVEL=info
+    networks:
+      - riffledb-network
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-p", "5433"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  riffledb-2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: riffledb-2
+    ports:
+      - "5434:5433"
+    volumes:
+      - riffledb2-data:/data
+    environment:
+      - RIFFLEDB_NODE_ID=2
+      - RIFFLEDB_PEERS=1,2,3
+      - RIFFLEDB_LOG_LEVEL=info
+    networks:
+      - riffledb-network
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-p", "5433"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  riffledb-3:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: riffledb-3
+    ports:
+      - "5435:5433"
+    volumes:
+      - riffledb3-data:/data
+    environment:
+      - RIFFLEDB_NODE_ID=3
+      - RIFFLEDB_PEERS=1,2,3
+      - RIFFLEDB_LOG_LEVEL=info
+    networks:
+      - riffledb-network
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-p", "5433"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - riffledb-network
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - riffledb-network
+
+volumes:
+  riffledb1-data:
+  riffledb2-data:
+  riffledb3-data:
+  grafana-data:
+
+networks:
+  riffledb-network:
+    driver: bridge

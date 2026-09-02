@@ -1,0 +1,28 @@
+[package]
+name = "riffle-cluster"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+description = "Cluster Management, Sharding, Distributed Transactions"
+
+[dependencies]
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+bytes = { workspace = true }
+bincode = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+crossbeam = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+tracing = { workspace = true }
+rand = { workspace = true }
+rand_chacha = { workspace = true }
+riffle-sql = { path = "../riffle-sql" }
+riffle-storage = { path = "../riffle-storage" }
+riffle-raft = { path = "../riffle-raft" }

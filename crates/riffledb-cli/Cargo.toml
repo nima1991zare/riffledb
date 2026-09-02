@@ -1,0 +1,21 @@
+[package]
+name = "riffledb-cli"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+description = "RiffleDB CLI Server"
+publish = false
+
+[[bin]]
+name = "riffledb"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+riffle-gateway = { path = "../riffle-gateway" }
+riffle-storage = { path = "../riffle-storage" }
+riffle-sql = { path = "../riffle-sql" }

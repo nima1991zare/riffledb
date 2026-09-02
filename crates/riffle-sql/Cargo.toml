@@ -1,0 +1,31 @@
+[package]
+name = "riffle-sql"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+description = "SQL Parser, Analyzer, Planner, Optimizer"
+
+[dependencies]
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_with = { workspace = true }
+bytes = { workspace = true }
+bincode = { workspace = true }
+sqlparser = { workspace = true }
+indexmap = { workspace = once_cell = { workspace = true }
+tracing = { workspace = true }
+smallvec = { workspace = true }
+ahash = { workspace = true }
+rand = { workspace = true }
+rand_chacha = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+crossbeam = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+
+[dev-dependencies]
+proptest = "1.2"
+criterion = "0.5"
