@@ -102,16 +102,35 @@ riffledb/
 └── .github/workflows/    # CI/CD
 ```
 
-## Roadmap
+## Implementation Progress (50% - Foundation through Phase 2)
 
-### v1.0 (Current)
-- [x] PGWire protocol
-- [x] Raft consensus
-- [x] MVCC with snapshot isolation
-- [x] Cost-based optimizer (heuristic)
-- [x] Hash/range sharding
-- [x] Distributed 2PC transactions
-- [x] SQL:2016 core support
+| Phase | Component | Status | Details |
+|-------|-----------|--------|---------|
+| **Phase 0** | Workspace & CI | ✅ Complete | Cargo workspace, GitHub Actions (fmt, clippy, deny, audit, test, bench, docker) |
+| **Phase 0** | PGWire Handshake | ✅ Complete | Startup, auth (md5/scram), simple query protocol |
+| **Phase 1** | SQL Parser | ✅ Complete | PostgreSQL-compatible via sqlparser-rs, AST conversion |
+| **Phase 1** | Analyzer | ✅ Complete | Name resolution, type coercion, catalog integration |
+| **Phase 1** | Planner | ✅ Complete | Logical plans (Scan, Filter, Join, Aggregate, Sort, Limit, SetOps) |
+| **Phase 1** | Optimizer | ✅ Complete | Predicate pushdown, projection pruning, constant folding, join reorder, limit pushdown, aggregate pushdown |
+| **Phase 1** | Executor | ✅ Complete | Volcano model, streaming operators, expression evaluation |
+| **Phase 1** | Storage Engine | ✅ Complete | RocksDB wrapper, tuple encoding, primary index |
+| **Phase 1** | Catalog | ✅ Complete | System tables, functions, sequences, schemas |
+| **Phase 2** | MVCC | ✅ Complete | HLC timestamps, multi-version tuples, snapshot isolation, write-write conflict detection, epoch-based vacuum |
+| **Phase 2** | WAL | ✅ Complete | Write-ahead logging, checkpointing |
+| **Phase 2** | Indexes | ✅ Complete | BTree, Hash, GIN index structures |
+
+### v1.0 (Current - Phase 3+)
+- [ ] Raft consensus (log replication, leader election, snapshots, membership changes)
+- [ ] Lease reads & read-index optimization
+- [ ] Integration: Raft log = WAL
+- [ ] Chaos testing (Jepsen-style)
+- [ ] Sharding & distributed query (Exchange, RemoteScan, scatter-gather)
+- [ ] 2PC coordinator for cross-shard transactions
+- [ ] Rebalancing (split/merge shards, move replicas)
+- [ ] Full cost-based optimizer (DPHYP join enumeration, statistics)
+- [ ] Backup/restore (PITR)
+- [ ] Prometheus metrics + Grafana dashboards
+- [ ] OpenTelemetry tracing
 
 ### v1.1
 - [ ] Full cost-based optimizer (DPHYP join enumeration)
