@@ -170,3 +170,10 @@ And the foundational papers:
 - **Spanner** (Corbett et al.)
 - **Calvin** (Thomson et al.)
 - **Percolator** (Peng et al.)
+---
+
+## 🤖 Continue with a new AI — Handoff (2026-11-08)
+- **What:** RiffleDB — an ambitious experimental distributed SQL database (Postgres-wire, Raft, MVCC). Note: README badges/links are aspirational placeholders.
+- **Built with:** Rust (Cargo). Docker files under `docker/`.
+- **Run:** `cargo build --release` / `cargo test`; or `docker compose -f docker/docker-compose.yml up`.
+- **Change:** Rust crates in `src/`. **Do NOT touch:** `target/` (build output). Treat as a research/learning project, not production.
